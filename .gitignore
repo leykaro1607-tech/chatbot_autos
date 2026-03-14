@@ -1,0 +1,23 @@
+# Secretos
+.env
+credentials.yml
+
+# Modelos entrenados (pesados)
+models/
+
+# Cache de Rasa
+.rasa/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Leads con datos reales
+leads.csv
+
+# Archivos innecesarios
+*.exe
+*.webm
+*.png
+ngrok*

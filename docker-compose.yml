@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  rasa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./models:/app/models
+      - ./leads.csv:/app/leads.csv
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TELEGRAM_BOT_NAME=${TELEGRAM_BOT_NAME}
+      - TELEGRAM_WEBHOOK_URL=${TELEGRAM_WEBHOOK_URL}
+    depends_on:
+      - actions
+    command: >
+      run --enable-api --cors "*" --port 5005
+
+  actions:
+    build:
+      context: .
+      dockerfile: Dockerfile.actions
+    ports:
+      - "5055:5055"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - EMAIL_REMITENTE=${EMAIL_REMITENTE}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+      - LEADS_FILE=/app/leads.csv
+    volumes:
+      - ./leads.csv:/app/leads.csv

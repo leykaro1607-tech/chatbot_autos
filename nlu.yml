@@ -1,0 +1,86 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hola
+    - buenas
+    - buenos días
+    - buenas tardes
+    - hey
+    - hola byd
+    - qué tal
+    - saludos
+
+- intent: goodbye
+  examples: |
+    - adiós
+    - hasta luego
+    - chao
+    - nos vemos
+    - bye
+
+- intent: bot_challenge
+  examples: |
+    - eres un bot
+    - eres humano
+    - quién eres
+    - con quién hablo
+
+- intent: consultar_modelo
+  examples: |
+    - me interesa el [Yuan Up](modelo)
+    - quiero info del [Seagull](modelo)
+    - precio del [Song Plus](modelo)
+    - información del [Shark](modelo)
+    - el [Yuan Up](modelo) cuánto cuesta
+    - háblame del [Seagull](modelo)
+    - quiero ver el [Song Plus EV](modelo)
+    - el [Shark](modelo) es híbrido
+    - me interesa un eléctrico
+    - quiero un carro eléctrico
+    - qué modelos tienen
+    - qué carros venden
+    - cuáles son sus modelos
+
+- intent: preguntar_tecnologia
+  examples: |
+    - qué es la batería blade
+    - cómo cargan estos carros
+    - qué motor tiene
+    - es seguro el sistema eléctrico
+    - cuánto dura la batería
+    - dónde se carga
+    - tiene carga rápida
+    - qué autonomía tiene
+    - cuántos kilómetros hace
+
+- intent: out_of_scope
+  examples: |
+    - tienen motos
+    - venden repuestos
+    - quiero un mazda
+    - precios
+    - cuánto cuesta
+    - dame el valor
+    - qué precio tienen
+    - tienen gasolina
+    - no me interesa
+    - otro tema
+
+- intent: dar_datos
+  examples: |
+    - mi nombre es [Jorge](nombre)
+    - [Andres](nombre)
+    - me llamo [María](nombre)
+    - mi número es [3112223344](telefono)
+    - [3005556677](telefono)
+    - mi correo es [cliente@gmail.com](email)
+
+- intent: deny
+  examples: |
+    - no
+    - no gracias
+    - no me interesa
+    - paso
+    - tal vez después

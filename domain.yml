@@ -1,0 +1,89 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - consultar_modelo
+  - dar_datos
+  - preguntar_tecnologia
+  - out_of_scope
+  - bot_challenge
+  - deny
+
+entities:
+  - modelo
+  - nombre
+  - telefono
+  - email
+
+slots:
+  modelo:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: modelo
+  nombre:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: registration_form
+            requested_slot: nombre
+  telefono:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: registration_form
+            requested_slot: telefono
+  email:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: registration_form
+            requested_slot: email
+  requested_slot:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+forms:
+  registration_form:
+    required_slots:
+      - nombre
+      - telefono
+      - email
+
+responses:
+  utter_greet:
+    - text: "¡Hola! ⚡ Bienvenido a BYD. ¿Te interesa el Yuan Up, el Seagull o la Song Plus EV?"
+
+  utter_especificaciones:
+    - text: "Excelente elección. Los modelos BYD son líderes en autonomía y tecnología. Para enviarte la ficha técnica, necesito unos datos."
+
+  utter_ask_nombre:
+    - text: "¿Con quién tengo el gusto de hablar?"
+
+  utter_ask_telefono:
+    - text: "Gracias {nombre}, ¿a qué número de WhatsApp te envío la información?"
+
+  utter_ask_email:
+    - text: "¡Perfecto! Por último, ¿me indicas tu correo electrónico para enviarte las fichas técnicas?"
+
+  utter_iamabot:
+    - text: "Soy el consultor virtual inteligente de BYD. 🔋"
+
+  utter_goodbye:
+    - text: "¡Gracias por visitarnos! El futuro es eléctrico. ¡Hasta pronto!"
+
+actions:
+  - action_manejar_interrupcion_ia
+  - action_guardar_lead
+  - validate_registration_form
+  - utter_ask_email

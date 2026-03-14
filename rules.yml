@@ -1,0 +1,52 @@
+version: "3.1"
+
+rules:
+  - rule: Saludo
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Activar Formulario
+    steps:
+      - intent: consultar_modelo
+      - action: utter_especificaciones
+      - action: registration_form
+      - active_loop: registration_form
+
+  - rule: IA dentro del formulario
+    condition:
+      - active_loop: registration_form
+    steps:
+      - intent: out_of_scope
+      - action: action_manejar_interrupcion_ia
+      - action: registration_form
+
+  - rule: IA global fuera del formulario
+    steps:
+      - intent: out_of_scope
+      - action: action_manejar_interrupcion_ia
+
+  - rule: Manejar negativas
+    steps:
+      - intent: deny
+      - action: action_manejar_interrupcion_ia
+
+  - rule: Finalizar Formulario
+    condition:
+      - active_loop: registration_form
+    steps:
+      - action: registration_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_guardar_lead
+
+  - rule: Despedida
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Bot challenge
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot

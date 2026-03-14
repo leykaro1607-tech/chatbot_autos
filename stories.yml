@@ -1,0 +1,32 @@
+version: "3.1"
+
+stories:
+  - story: Camino feliz de ventas
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: consultar_modelo
+      - action: utter_especificaciones
+      - action: registration_form
+      - active_loop: registration_form
+      - slot_was_set:
+          - requested_slot: nombre
+      - slot_was_set:
+          - requested_slot: telefono
+      - slot_was_set:
+          - requested_slot: email
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_guardar_lead
+
+  - story: Consulta directa sin saludo
+    steps:
+      - intent: consultar_modelo
+      - action: utter_especificaciones
+      - action: registration_form
+      - active_loop: registration_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_guardar_lead
